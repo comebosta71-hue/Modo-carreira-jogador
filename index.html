@@ -1,0 +1,1592 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jornada de Craque - APK Edition</title>
+    <!-- Tailwind CSS para design ágil e premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030a05;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Efeito de Vidro Fosco de Alta Performance */
+        .glass-card {
+            background: rgba(8, 22, 13, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(52, 211, 153, 0.12);
+        }
+
+        /* Fundo clássico de gradiente verde-esmeralda escuro e calmo */
+        .emerald-gradient-bg {
+            background: radial-gradient(circle at 50% 30%, #082414 0%, #030e07 70%, #010402 100%);
+        }
+
+        /* Partículas flutuantes de luz sutil no fundo */
+        .light-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(52, 211, 153, 0.15);
+            animation: floatDust 15s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes floatDust {
+            0% { transform: translateY(110vh) translateX(0px) scale(0.6); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) translateX(40px) scale(1.2); opacity: 0; }
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(52, 211, 153, 0.3);
+            border-radius: 4px;
+        }
+
+        .glow-green {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.25);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-slate-100 relative p-2 md:p-4 emerald-gradient-bg">
+
+    <!-- PARTICULAS DE LUZ ATMOSFÉRICAS -->
+    <div id="particles-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+    <!-- CONTROLE DE ÁUDIO LO-FI -->
+    <div class="absolute top-4 right-4 z-50">
+        <button id="btn-ambient-music" onclick="toggleAmbientMusic()" class="bg-black/60 hover:bg-black/80 border border-white/10 text-xs text-emerald-400 px-4 py-2.5 rounded-full flex items-center gap-2 transition-all active:scale-95 shadow-lg backdrop-blur-md">
+            <svg id="music-icon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+            </svg>
+            <span id="music-status">Som de Fundo: Desligado</span>
+        </button>
+    </div>
+
+    <!-- MOLDURA DO SMARTPHONE (Para experiência de App Nativo) -->
+    <div id="game-container" class="relative w-full max-w-md h-[885px] bg-[#020804] rounded-[44px] border-[5px] border-zinc-800/95 overflow-hidden shadow-2xl z-10 flex flex-col justify-between p-5 transition-all duration-700">
+        
+        <!-- Luz sutil de estádio no teto -->
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+        <!-- ================= TELA 1: MENU PRINCIPAL REFORMULADO ================= -->
+        <div id="screen-main-menu" class="screen-view flex flex-col h-full justify-between py-4 z-10">
+            
+            <!-- Logo Decorada e Premium -->
+            <div class="text-center flex flex-col items-center pt-8">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-emerald-500/20 rounded-3xl blur-2xl transition-all"></div>
+                    <div class="relative w-20 h-20 bg-gradient-to-tr from-emerald-500 via-teal-400 to-green-500 rounded-3xl flex items-center justify-center shadow-lg mb-4 animate-pulse">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-zinc-950" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-black tracking-wider bg-gradient-to-r from-white via-emerald-100 to-emerald-400 bg-clip-text text-transparent">JORNADA DE CRAQUE</h1>
+                <p class="text-[9px] text-emerald-400/80 uppercase tracking-[0.3em] font-bold mt-1.5">Simulador de Carreira de Atleta</p>
+            </div>
+
+            <!-- Botões de Navegação Principais -->
+            <div class="flex flex-col gap-3.5 px-1">
+                
+                <!-- Continuar Carreira (Restaurador de Sessão) -->
+                <button onclick="loadCareerGame()" id="btn-menu-continue" class="w-full h-[64px] bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 hover:opacity-95 active:scale-98 rounded-2xl flex items-center justify-between px-5 font-bold shadow-lg transition-all border border-violet-400/20 group glow-purple">
+                    <div class="flex items-center gap-3.5">
+                        <span class="p-2 bg-white/10 rounded-xl text-violet-200 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        <div class="text-left">
+                            <span class="text-sm block text-white font-extrabold">Continuar Carreira</span>
+                            <span id="txt-menu-continue-status" class="text-[10px] text-violet-200/80 font-medium">Buscando progresso...</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Nova Carreira -->
+                <button onclick="changeScreen('screen-creator')" class="w-full h-[64px] bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 hover:opacity-95 active:scale-98 rounded-2xl flex items-center justify-between px-5 font-bold shadow-lg transition-all border border-emerald-400/20 group glow-green">
+                    <div class="flex items-center gap-3.5">
+                        <span class="p-2 bg-white/10 rounded-xl text-emerald-200 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                            </svg>
+                        </span>
+                        <div class="text-left">
+                            <span class="text-sm block text-white font-extrabold">Iniciar Nova Carreira</span>
+                            <span class="text-[9px] text-emerald-200/80 font-medium">Crie seu atleta do zero</span>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Galeria de Lendas (Hall da Fama) -->
+                <button onclick="openHallOfFame()" class="w-full h-12 bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl flex items-center justify-between px-5 font-semibold transition-all border border-white/5">
+                    <div class="flex items-center gap-3">
+                        <span class="text-amber-400">🏛️</span>
+                        <span class="text-xs text-slate-300 font-bold">Galeria de Lendas (Hall da Fama)</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500">Memorial</span>
+                </button>
+
+                <!-- Configurações e Instalação APK -->
+                <button onclick="changeScreen('screen-config')" class="w-full h-12 bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl flex items-center justify-between px-5 font-semibold transition-all border border-white/5">
+                    <div class="flex items-center gap-3">
+                        <span class="text-slate-400">⚙️</span>
+                        <span class="text-xs text-slate-300 font-bold">Configurações & Guia APK</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500">Ajustar</span>
+                </button>
+
+                <!-- Apoiar o Projeto -->
+                <button onclick="changeScreen('screen-apoio')" class="w-full h-11 bg-rose-500/10 hover:bg-rose-500/15 text-rose-300 rounded-2xl flex items-center justify-between px-5 font-semibold transition-all border border-rose-500/20">
+                    <div class="flex items-center gap-3">
+                        <span>❤️</span>
+                        <span class="text-xs">Apoiar o Projeto</span>
+                    </div>
+                    <span class="text-xs">Feedback</span>
+                </button>
+
+            </div>
+
+            <!-- Rodapé -->
+            <div class="text-center pt-2">
+                <p class="text-[10px] text-slate-500">Versão <span class="text-emerald-400 font-bold">1.3.0</span> • APK Stable Edition</p>
+            </div>
+        </div>
+
+        <!-- ================= TELA 2: CRIADOR DE ATLETA EXPANDIDO ================= -->
+        <div id="screen-creator" class="screen-view hidden flex-col h-full justify-between py-2 z-10">
+            <div class="flex-1 overflow-y-auto custom-scroll pr-1 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/5 pb-2">
+                    <h2 class="text-base font-extrabold text-slate-100 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        Criação de Atleta Profissional
+                    </h2>
+                    <button onclick="changeScreen('screen-main-menu')" class="text-xs text-slate-400 hover:text-slate-200">Voltar</button>
+                </div>
+
+                <div class="space-y-4 text-xs">
+                    <!-- Nome do Jogador -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1">Nome Completo ou Apelido</label>
+                        <input type="text" id="player-name" placeholder="Ex: Arthur Silva" class="w-full bg-white/[0.02] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-slate-100 outline-none focus:border-emerald-500/30">
+                    </div>
+
+                    <!-- Função Tática (Posições Reais) -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Posição Específica de Atuação</label>
+                        <select id="player-position" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none">
+                            <option value="Goleiro">Goleiro 🧤</option>
+                            <option value="Zagueiro">Zagueiro 🛡️</option>
+                            <option value="Lateral Esquerdo">Lateral Esquerdo 🏃‍♂️</option>
+                            <option value="Lateral Direito">Lateral Direito 🏃‍♂️</option>
+                            <option value="Volante">Volante de Contenção ⚓</option>
+                            <option value="Meio-Campista">Meio-Campista de Criação 🪄</option>
+                            <option value="Ponta Esquerda">Ponta Esquerda ⚡</option>
+                            <option value="Ponta Direita">Ponta Direita ⚡</option>
+                            <option value="Centroavante">Centroavante Pivot 🎯</option>
+                        </select>
+                    </div>
+
+                    <!-- Idade de Entrada -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Idade Inicial de Base</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="selectAge(15)" class="age-btn py-2 bg-white/5 rounded-xl text-xs border border-white/5 transition-all" id="age-15">15 Anos</button>
+                            <button onclick="selectAge(16)" class="age-btn py-2 bg-emerald-500/20 text-emerald-300 font-bold rounded-xl text-xs border border-emerald-500/30 transition-all" id="age-16">16 Anos</button>
+                            <button onclick="selectAge(17)" class="age-btn py-2 bg-white/5 rounded-xl text-xs border border-white/5 transition-all" id="age-17">17 Anos</button>
+                        </div>
+                    </div>
+
+                    <!-- Foco de Atributo de Início -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Atributo em Destaque</label>
+                        <select id="player-focal-stat" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none">
+                            <option value="Passe">Passe Preciso (Visão de Jogo)</option>
+                            <option value="Chute">Finalização de Elite (Chute)</option>
+                            <option value="Ritmo">Explosão e Velocidade (Ritmo)</option>
+                            <option value="Defesa">Desarme Perfeito (Marcação)</option>
+                            <option value="Físico">Vigor Físico (Resistência)</option>
+                        </select>
+                    </div>
+
+                    <!-- Pé Preferencial -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Pé Dominante</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="selectFoot('Destro')" class="foot-btn py-2 bg-emerald-500/20 text-emerald-300 font-bold rounded-xl text-xs border border-emerald-500/30 transition-all" id="foot-destro">Destro</button>
+                            <button onclick="selectFoot('Canhoto')" class="foot-btn py-2 bg-white/5 rounded-xl text-xs border border-white/5 transition-all" id="foot-canhoto">Canhoto</button>
+                            <button onclick="selectFoot('Ambidestro')" class="foot-btn py-2 bg-white/5 rounded-xl text-xs border border-white/5 transition-all" id="foot-ambidestro">Ambidestro</button>
+                        </div>
+                    </div>
+
+                    <!-- Chuteira -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Estilo de Chuteira</label>
+                        <select id="player-boot" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none">
+                            <option value="Couro Preto">Couro Preto Clássico 👟</option>
+                            <option value="Neon Esmeralda">Neon Esmeralda Tecnológica 🧪</option>
+                            <option value="Velocidade Índigo">Velocidade Índigo Aerodinâmica ⚡</option>
+                            <option value="Ouro Real">Ouro Real dos Campeões 🏆</option>
+                        </select>
+                    </div>
+
+                    <!-- Número da Camisa -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1">Número Favorito da Camisa (1 a 99)</label>
+                        <input type="number" id="player-shirt-number" min="1" max="99" value="10" class="w-full bg-white/[0.02] border border-white/10 rounded-xl px-4 py-2 text-xs text-slate-100 outline-none">
+                    </div>
+
+                    <!-- Clube de Infância -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1">Clube de Coração (Infância)</label>
+                        <input type="text" id="player-childhood-club" placeholder="Ex: Flamengo, Santos FC, Palmeiras..." class="w-full bg-white/[0.02] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-slate-100 outline-none">
+                    </div>
+
+                    <!-- Nacionalidade -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Nacionalidade / Origem</label>
+                        <select id="player-nationality" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-slate-200 outline-none">
+                            <option value="🇧🇷 Brasil">🇧🇷 Brasil</option>
+                            <option value="🇵🇹 Portugal">🇵🇹 Portugal</option>
+                            <option value="🇦🇷 Argentina">🇦🇷 Argentina</option>
+                            <option value="🇪🇸 Espanha">🇪🇸 Espanha</option>
+                            <option value="🇫🇷 França">🇫🇷 França</option>
+                            <option value="🇮🇹 Itália">🇮🇹 Itália</option>
+                        </select>
+                    </div>
+
+                    <!-- Liga e Time Iniciais -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[9px] font-bold text-emerald-400 uppercase tracking-wider mb-1">Liga de Origem</label>
+                            <select id="player-starting-league" onchange="updateClubsDropdown(this.value)" class="w-full bg-zinc-950 border border-white/10 rounded-lg p-2 text-[10px] text-slate-200 outline-none">
+                                <option value="br1">🇧🇷 Brasileirão Série A</option>
+                                <option value="br2">🇧🇷 Brasileirão Série B</option>
+                                <option value="en1">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+                                <option value="es1">🇪🇸 La Liga</option>
+                                <option value="it1">🇮🇹 Serie A Tim</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-emerald-400 uppercase tracking-wider mb-1">Clube de Base</label>
+                            <select id="player-starting-club" class="w-full bg-zinc-950 border border-white/10 rounded-lg p-2 text-[10px] text-slate-200 outline-none">
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/5">
+                <button onclick="tryStartCareer()" class="w-full h-12 bg-emerald-600 text-white font-extrabold rounded-xl transition-all hover:bg-emerald-500">
+                    💼 Avançar Para Assinatura de Contrato
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= TELA 3: SALA DE NEGOCIAÇÃO DE CONTRATO (SALA DE REUNIÃO) ================= -->
+        <div id="screen-negotiation" class="screen-view hidden flex-col h-full justify-between py-4 z-10">
+            <div class="space-y-4">
+                <div class="text-center">
+                    <span class="text-4xl">💼</span>
+                    <h2 class="text-lg font-black text-slate-100 mt-2">Sala de Negociação de Contrato</h2>
+                    <p class="text-[10px] text-slate-400">Encontre o equilíbrio entre a exigência financeira e a aceitação da diretoria.</p>
+                </div>
+
+                <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3 flex justify-between items-center">
+                    <div>
+                        <span class="text-[9px] text-emerald-400 font-bold uppercase block">Clube Proponente</span>
+                        <span id="neg-club-name" class="text-sm font-extrabold text-slate-200">Santos FC</span>
+                    </div>
+                    <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full font-extrabold" id="neg-offer-type">CONTRATO</span>
+                </div>
+
+                <!-- Variantes de Negociação -->
+                <div class="space-y-4 bg-black/40 border border-white/5 p-4 rounded-xl">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-slate-400 font-medium">Exigência Salarial Semanal</span>
+                            <span id="neg-salary-text" class="text-emerald-400 font-extrabold">R$ 1.200 / sem</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="adjustSalary(-300)" class="flex-1 py-2 bg-white/5 text-xs font-bold rounded-lg hover:bg-white/10">- R$ 300</button>
+                            <button onclick="adjustSalary(300)" class="flex-1 py-2 bg-white/5 text-xs font-bold rounded-lg hover:bg-white/10">+ R$ 300</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-slate-400 font-medium">Anos de Contrato</span>
+                            <span id="neg-years-text" class="text-slate-200 font-extrabold">3 Anos</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="adjustYears(-1)" class="flex-1 py-2 bg-white/5 text-xs font-bold rounded-lg hover:bg-white/10">- 1 Ano</button>
+                            <button onclick="adjustYears(1)" class="flex-1 py-2 bg-white/5 text-xs font-bold rounded-lg hover:bg-white/10">+ 1 Ano</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Probabilidade de Acordo -->
+                <div class="p-3.5 rounded-xl bg-black/50 border border-white/5">
+                    <div class="flex justify-between items-center text-xs mb-1.5">
+                        <span class="text-slate-400 font-medium">Vontade da Diretoria em assinar</span>
+                        <span id="neg-chance-text" class="text-emerald-400 font-black">90%</span>
+                    </div>
+                    <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                        <div id="neg-chance-bar" class="bg-gradient-to-r from-emerald-600 to-emerald-400 h-full w-[90%] transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/5 flex gap-2">
+                <button onclick="changeScreen('screen-creator')" class="flex-1 py-3 bg-white/5 text-xs font-bold rounded-xl text-slate-300">Ajustar Criação</button>
+                <button onclick="submitAgreement()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-xs font-black rounded-xl text-white shadow-lg">Confirmar e Assinar</button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 4: HUB DO MODO CARREIRA (REFORMULADO) ================= -->
+        <div id="screen-career-hub" class="screen-view hidden flex-col h-full justify-between py-1 z-10">
+            
+            <!-- Cabeçalho Principal Dinâmico -->
+            <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 bg-gradient-to-tr from-emerald-500/20 to-teal-500/20 rounded-xl flex items-center justify-center border border-emerald-500/20">
+                        <span class="text-2xl">⚽</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h3 id="hub-player-name" class="font-extrabold text-sm text-slate-100 max-w-[140px] truncate">Nome</h3>
+                            <span id="hub-player-shirt" class="text-[8px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded font-bold">10</span>
+                        </div>
+                        <p id="hub-player-club" class="text-xs text-emerald-400 font-semibold truncate max-w-[150px]">Flamengo</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-[9px] text-slate-500 uppercase font-black">Geral (OVR)</div>
+                    <div id="hub-player-ovr" class="text-2xl font-black text-emerald-400">65</div>
+                </div>
+            </div>
+
+            <!-- Abas Modulares de Acesso -->
+            <div class="flex-1 my-3 overflow-hidden flex flex-col">
+                <div class="flex border-b border-white/5 mb-3 gap-1">
+                    <button id="tab-btn-geral" onclick="switchHubTab('geral')" class="flex-1 pb-2 text-xs font-bold border-b-2 border-emerald-500 text-emerald-400">Escritório</button>
+                    <button id="tab-btn-sim" onclick="switchHubTab('sim')" class="flex-1 pb-2 text-xs font-bold border-b-2 border-transparent text-slate-400">Temporada</button>
+                    <button id="tab-btn-treino" onclick="switchHubTab('treino')" class="flex-1 pb-2 text-xs font-bold border-b-2 border-transparent text-slate-400">Treinos</button>
+                    <button id="tab-btn-hist" onclick="switchHubTab('hist')" class="flex-1 pb-2 text-xs font-bold border-b-2 border-transparent text-slate-400">Histórico</button>
+                </div>
+
+                <!-- ABA 1: ESCRITÓRIO DO ATLETA -->
+                <div id="tab-geral" class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-1">
+                    
+                    <!-- Condição Física (Energia) -->
+                    <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-3 space-y-1.5">
+                        <div class="flex justify-between text-[11px]">
+                            <span class="text-slate-400 font-medium">Condição Física (Energia)</span>
+                            <span id="stat-energy" class="text-emerald-400 font-extrabold">100%</span>
+                        </div>
+                        <div class="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                            <div id="bar-energy" class="bg-emerald-500 h-full w-[100%] transition-all duration-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Destaque: Números do Ano Atual (CORRIGIDO) -->
+                    <div class="bg-gradient-to-br from-emerald-950/20 to-transparent border border-emerald-500/10 rounded-2xl p-3">
+                        <span class="text-[9px] text-emerald-400 font-extrabold uppercase tracking-widest block mb-2">Desempenho no Ano Vigente</span>
+                        <div class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-black/30 p-2 rounded-xl">
+                                <span class="text-[8px] text-slate-500 block font-bold">Jogos</span>
+                                <span id="season-games" class="text-sm font-black text-slate-200">0</span>
+                            </div>
+                            <div class="bg-black/30 p-2 rounded-xl">
+                                <span class="text-[8px] text-slate-500 block font-bold">Gols</span>
+                                <span id="season-goals" class="text-sm font-black text-emerald-400">0</span>
+                            </div>
+                            <div class="bg-black/30 p-2 rounded-xl">
+                                <span class="text-[8px] text-slate-500 block font-bold">Assists</span>
+                                <span id="season-assists" class="text-sm font-black text-teal-300">0</span>
+                            </div>
+                            <div class="bg-black/30 p-2 rounded-xl">
+                                <span class="text-[8px] text-slate-500 block font-bold">Nota</span>
+                                <span id="season-rating" class="text-sm font-black text-amber-400">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ficha do Craque -->
+                    <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-3 space-y-2">
+                        <h4 class="text-xs font-bold text-slate-300">Ficha do Craque</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-slate-500">Idade:</span> <span id="stat-age" class="text-slate-300 font-bold">16 Anos</span></div>
+                            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-slate-500">Pé Dominante:</span> <span id="stat-foot" class="text-slate-300 font-bold">Destro</span></div>
+                            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-slate-500">Chuteira:</span> <span id="stat-boot" class="text-emerald-400 font-bold">Couro Preto</span></div>
+                            <div class="flex justify-between border-b border-white/5 pb-1"><span class="text-slate-500">Foco Inicial:</span> <span id="stat-focal" class="text-slate-300 font-bold">Passe</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes do Contrato -->
+                    <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-3">
+                        <h4 class="text-xs font-bold text-slate-300 mb-2">Contrato Profissional Vigente</h4>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="flex justify-between"><span class="text-slate-500">Salário Semanal:</span> <span id="hub-contract-salary" class="text-emerald-400 font-bold">R$ 1.500</span></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Vínculo Restante:</span> <span id="hub-contract-years" class="text-slate-200 font-bold">3 Anos</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Vitrine Geral de Carreira -->
+                    <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3">
+                        <h4 class="text-xs font-bold text-slate-300 mb-2">Armário de Conquistas Históricas</h4>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                            <div class="bg-black/30 p-2.5 rounded-lg">
+                                <span class="block text-lg">⚽</span>
+                                <span class="text-[9px] text-slate-400 block font-bold">Gols Totais</span>
+                                <span id="career-total-goals" class="font-extrabold text-slate-200">0</span>
+                            </div>
+                            <div class="bg-black/30 p-2.5 rounded-lg">
+                                <span class="block text-lg">👟</span>
+                                <span class="text-[9px] text-slate-400 block font-bold">Assists Totais</span>
+                                <span id="career-total-assists" class="font-extrabold text-slate-200">0</span>
+                            </div>
+                            <div class="bg-black/30 p-2.5 rounded-lg">
+                                <span class="block text-lg">🏆</span>
+                                <span class="text-[9px] text-slate-400 block font-bold">Títulos Totais</span>
+                                <span id="career-total-trophies" class="font-extrabold text-slate-200">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 2: SIMULADOR DE PARTIDAS -->
+                <div id="tab-sim" class="hidden flex-1 flex-col justify-between overflow-hidden">
+                    <div class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-1">
+                        <div class="bg-gradient-to-br from-emerald-950/20 to-black/30 border border-emerald-900/30 rounded-2xl p-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-emerald-400">Liga em Andamento</span>
+                                <span id="sim-season-years" class="text-xs bg-emerald-500/10 text-emerald-400 px-3 py-0.5 rounded-full font-bold">Ano 1 (16 anos)</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 leading-relaxed">Simule a temporada para rodar as partidas e definir seu posicionamento.</p>
+                        </div>
+
+                        <!-- Solicitação de Transferência -->
+                        <button onclick="requestTransfer()" class="w-full py-2.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 rounded-xl text-xs text-amber-300 font-bold transition-all">
+                            📣 Pedir Lista de Transferência
+                        </button>
+
+                        <!-- Box de Progresso da Simulação -->
+                        <div id="simulating-progress-box" class="hidden bg-white/[0.02] border border-white/5 rounded-xl p-4 space-y-2">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-emerald-400 font-bold">Simulando Partidas...</span>
+                                <span id="sim-progress-percentage" class="text-slate-400">0%</span>
+                            </div>
+                            <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                                <div id="sim-progress-bar" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Logs das Partidas Recentes -->
+                        <div class="bg-black/30 border border-white/5 rounded-xl p-3 flex flex-col h-[200px]">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Relatório do Campo</span>
+                            <div id="sim-logs-container" class="flex-1 overflow-y-auto custom-scroll text-xs space-y-1.5 text-slate-300 pr-1">
+                                <p class="text-slate-500 italic">Disponível para nova temporada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botão de Simular -->
+                    <div class="pt-3 border-t border-white/5">
+                        <button id="btn-start-simulation" onclick="runSeasonSimulation()" class="w-full h-12 bg-gradient-to-r from-emerald-600 to-green-600 hover:opacity-95 rounded-xl flex items-center justify-center gap-3 font-bold transition-all border border-emerald-400/20">
+                            <span>🎮 Simular Temporada Completa</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ABA 3: SESSÃO DE TREINAMENTO -->
+                <div id="tab-treino" class="hidden flex-1 flex-col justify-between overflow-hidden">
+                    <div class="flex-1 overflow-y-auto custom-scroll space-y-3 pr-1">
+                        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-3">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-200">Sessão de Treino</h4>
+                                    <p class="text-[10px] text-slate-400">Use os pontos da temporada para melhorar!</p>
+                                </div>
+                                <span class="text-xs bg-emerald-500/15 text-emerald-400 px-3 py-1 rounded-full font-bold">
+                                    Pontos: <span id="training-points">3</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <!-- Treino 1 -->
+                            <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-200 block">🎯 Finalização de Elite (Chute)</span>
+                                    <span class="text-[9px] text-slate-400">Melhora a potência e mira do remate. (-15% Energia)</span>
+                                </div>
+                                <button onclick="performTraining('chute')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold rounded-lg transition-all">Treinar</button>
+                            </div>
+                            <!-- Treino 2 -->
+                            <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-200 block">🪄 Distribuição e Passe (Técnica)</span>
+                                    <span class="text-[9px] text-slate-400">Refina assistências e passes. (-15% Energia)</span>
+                                </div>
+                                <button onclick="performTraining('passe')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold rounded-lg transition-all">Treinar</button>
+                            </div>
+                            <!-- Treino 3 -->
+                            <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-200 block">🏃‍♂️ Cardio e Corrida (Velocidade)</span>
+                                    <span class="text-[9px] text-slate-400">Treino físico de explosão. (-20% Energia)</span>
+                                </div>
+                                <button onclick="performTraining('ritmo')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-[10px] font-bold rounded-lg transition-all">Treinar</button>
+                            </div>
+                            <!-- Treino 4 -->
+                            <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-200 block">🏥 Fisioterapia Intensiva</span>
+                                    <span class="text-[9px] text-teal-400 font-bold">Restaura +50% de Energia do Jogador.</span>
+                                </div>
+                                <button onclick="performTraining('fisioterapia')" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-[10px] font-bold rounded-lg transition-all">Recuperar</button>
+                            </div>
+                            <!-- Treino 5 -->
+                            <div class="p-3 bg-white/[0.02] border border-white/5 rounded-xl flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-200 block">🧘 Concentração Mental</span>
+                                    <span class="text-[9px] text-slate-400">Eleva seu Potencial máximo. (-10% Energia)</span>
+                                </div>
+                                <button onclick="performTraining('video')" class="px-3 py-1.5 bg-violet-600 hover:bg-violet-500 text-[10px] font-bold rounded-lg transition-all">Meditar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 4: HISTÓRICO DE CARREIRA -->
+                <div id="tab-hist" class="hidden flex-1 overflow-y-auto custom-scroll space-y-3 pr-1">
+                    <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3">
+                        <h4 class="text-xs font-bold text-amber-400 mb-2">📊 Tabela de Classificação Real</h4>
+                        <div class="space-y-1 text-[11px]" id="league-standings-table">
+                            <!-- Gerado dinamicamente -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white/[0.02] border border-white/5 rounded-xl p-3">
+                        <h4 class="text-xs font-bold text-slate-300 mb-2">Histórico de Anos Anteriores</h4>
+                        <div id="career-history-timeline" class="space-y-2 text-xs">
+                            <p class="text-slate-500 italic text-center py-4">Nenhuma temporada concluída ainda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rodapé do Hub -->
+            <div class="pt-2 border-t border-white/5">
+                <button onclick="saveAndQuit()" class="w-full h-11 bg-white/5 hover:bg-white/10 text-slate-300 rounded-xl font-bold text-xs transition-all">
+                    💾 Gravar Carreira e Sair ao Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 5: JANELA DE PROPOSTAS (ISOLADA) ================= -->
+        <div id="screen-proposals" class="screen-view hidden flex-col h-full justify-between py-4 z-10">
+            <div>
+                <div class="text-center mb-4">
+                    <span class="text-4xl">✈️</span>
+                    <h2 class="text-lg font-black text-slate-100 mt-2">Janela de Transferências Aberta</h2>
+                    <p class="text-[10px] text-slate-400">O seu contrato acabou ou a sua transferência foi aceita. Analise as propostas de contrato!</p>
+                </div>
+
+                <div class="space-y-3 custom-scroll overflow-y-auto max-h-[380px]" id="proposals-list">
+                    <!-- Gerado dinamicamente -->
+                </div>
+            </div>
+
+            <button onclick="skipProposals()" class="w-full h-11 bg-white/5 text-xs text-slate-400 font-bold rounded-xl hover:text-slate-200">
+                Permanecer Livre no Mercado (Renovar)
+            </button>
+        </div>
+
+        <!-- ================= SCREEN 6: MEMORIAL / HALL OF FAME ================= -->
+        <div id="screen-hall-of-fame" class="screen-view hidden flex-col h-full justify-between py-4 z-10">
+            <div>
+                <div class="flex items-center justify-between border-b border-white/5 pb-2 mb-4">
+                    <h2 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                        <span>🏛️</span> Galeria de Lendas Eternas
+                    </h2>
+                    <button onclick="changeScreen('screen-main-menu')" class="text-xs text-slate-400 hover:text-slate-200">Voltar</button>
+                </div>
+
+                <div class="space-y-3 custom-scroll overflow-y-auto max-h-[440px] pr-1 text-xs" id="hall-of-fame-list">
+                    <!-- Gerado dinamicamente -->
+                </div>
+            </div>
+
+            <button onclick="changeScreen('screen-main-menu')" class="w-full h-11 bg-white/5 text-xs text-slate-300 rounded-xl">Voltar ao Menu</button>
+        </div>
+
+        <!-- ================= SCREEN 7: CONFIGURAÇÕES E EXPORTAÇÃO APK ================= -->
+        <div id="screen-config" class="screen-view hidden flex-col h-full justify-between py-4 z-10">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-100">⚙️ Configurações & Instalação APK</h2>
+                    <button onclick="changeScreen('screen-main-menu')" class="text-xs text-slate-400 hover:text-slate-200">Voltar</button>
+                </div>
+
+                <!-- FPS Config -->
+                <div>
+                    <label class="block text-[10px] font-bold text-emerald-400 uppercase mb-2">Limitador de Quadros (FPS)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button id="btn-fps-30" onclick="setFPS(30)" class="py-2 rounded-lg bg-white/5 text-xs">30 FPS</button>
+                        <button id="btn-fps-60" onclick="setFPS(60)" class="py-2 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">60 FPS</button>
+                        <button id="btn-fps-max" onclick="setFPS(120)" class="py-2 rounded-lg bg-white/5 text-xs">Ilimitado</button>
+                    </div>
+                </div>
+
+                <!-- Instalação APK / PWA -->
+                <div class="p-4 bg-emerald-950/20 border border-emerald-500/10 rounded-2xl space-y-2 text-xs">
+                    <h3 class="font-extrabold text-emerald-400 flex items-center gap-1.5">
+                        <span>📲</span> Rodar o Jogo Como um APK Instalado:
+                    </h3>
+                    <p class="text-slate-400 leading-relaxed text-[11px]">
+                        Você pode instalar este simulador na tela inicial do seu celular! Ele abrirá em tela cheia idêntico a um APK nativo:
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-300">
+                        <li><strong>No Android (Chrome/Firefox):</strong> Clique no ícone de três pontos no canto do navegador e escolha <strong>"Adicionar à Tela Inicial"</strong> ou <strong>"Instalar aplicativo"</strong>.</li>
+                        <li><strong>No iPhone (Safari):</strong> Clique no botão de compartilhar (ícone de quadrado com seta) e selecione <strong>"Adicionar à Tela de Início"</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="changeScreen('screen-main-menu')" class="w-full h-12 bg-emerald-600 text-white font-bold rounded-xl">Aplicar e Voltar</button>
+        </div>
+
+        <!-- ================= SCREEN 8: APOIO E AGRADECIMENTO ================= -->
+        <div id="screen-apoio" class="screen-view hidden flex-col h-full justify-between py-4 z-10">
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-rose-300">❤️ Apoie o Simulador</h2>
+                    <button onclick="changeScreen('screen-main-menu')" class="text-xs text-slate-400">Voltar</button>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">Este projeto foi criado inteiramente para proporcionar uma experiência livre de estresses e ansiedade. Se gostou, envie corações para apoiar os desenvolvedores!</p>
+                
+                <button onclick="sendHeart()" class="w-full h-12 bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold rounded-xl">Mandar Energia de Corações ❤️</button>
+                <div class="text-center font-bold text-xs text-rose-300" id="heart-counter">78 Corações Enviados</div>
+            </div>
+            <button onclick="changeScreen('screen-main-menu')" class="w-full h-11 bg-white/5 text-xs text-slate-300 rounded-xl">Fechar</button>
+        </div>
+
+        <!-- ================= MODAL DE APOSENTADORIA AOS 41 ANOS ================= -->
+        <div id="modal-aposentadoria" class="hidden absolute inset-0 bg-black/95 z-50 p-6 flex flex-col justify-between text-center items-center">
+            <div class="my-auto space-y-4 max-h-[85%] overflow-y-auto custom-scroll pr-1">
+                <span class="text-5xl">👑</span>
+                <h1 class="text-2xl font-black text-amber-400 tracking-wider">A LENDA SE APOSENTA</h1>
+                
+                <div class="bg-white/[0.03] border border-white/5 rounded-2xl p-4 space-y-3">
+                    <h3 id="ap-player-name" class="font-extrabold text-slate-100 text-base">Nome do Atleta</h3>
+                    
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-black/40 p-2.5 rounded-lg">
+                            <span class="text-zinc-500 text-[9px] block uppercase font-bold">Gols</span>
+                            <span id="ap-total-goals" class="text-sm font-black text-emerald-400">0</span>
+                        </div>
+                        <div class="bg-black/40 p-2.5 rounded-lg">
+                            <span class="text-zinc-500 text-[9px] block uppercase font-bold">Assistências</span>
+                            <span id="ap-total-assists" class="text-sm font-black text-emerald-400">0</span>
+                        </div>
+                        <div class="bg-black/40 p-2.5 rounded-lg">
+                            <span class="text-zinc-500 text-[9px] block uppercase font-bold">Títulos</span>
+                            <span id="ap-total-trophies" class="text-sm font-black text-amber-400">0</span>
+                        </div>
+                        <div class="bg-black/40 p-2.5 rounded-lg">
+                            <span class="text-zinc-500 text-[9px] block uppercase font-bold">OVR Final</span>
+                            <span id="ap-final-ovr" class="text-sm font-black text-violet-400">65</span>
+                        </div>
+                    </div>
+
+                    <!-- Resumo Narrativo -->
+                    <div class="border-t border-white/5 pt-3">
+                        <span class="text-[9px] text-amber-400 font-extrabold uppercase tracking-wider block mb-1">Trajetória Gloriosa</span>
+                        <p id="ap-legacy-story" class="text-[11px] text-slate-300 italic leading-relaxed text-left">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="finishCareerLegacy()" class="w-full h-12 bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-extrabold rounded-xl shadow-lg">
+                Finalizar e Registrar Memorial
+            </button>
+        </div>
+
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-message" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500/20 text-slate-100 text-xs py-3 px-6 rounded-full shadow-2xl opacity-0 translate-y-4 transition-all duration-300 z-50 pointer-events-none flex items-center gap-2">
+        <span id="toast-icon">✨</span>
+        <span id="toast-text">Toast</span>
+    </div>
+
+    <!-- SCRIPT DE INTELIGÊNCIA EXECUTÁVEL DO JOGO -->
+    <script>
+        // --- BASE DE DADOS DE CLUBES ---
+        const CLUBS_DATABASE = {
+            br1: ["Santos FC", "Flamengo", "Palmeiras", "São Paulo", "Corinthians", "Grêmio", "Cruzeiro", "Fluminense", "Vasco", "Internacional"],
+            br2: ["Coritiba", "Sport Recife", "Goiás", "Ceará", "Ponte Preta", "Guarani", "Novorizontino", "Operário"],
+            en1: ["Manchester City", "Arsenal", "Liverpool", "Manchester United", "Chelsea", "Tottenham", "Aston Villa"],
+            es1: ["Real Madrid", "FC Barcelona", "Atlético Madrid", "Real Sociedad", "Girona", "Real Betis"],
+            it1: ["Inter de Milão", "Milan", "Juventus", "Napoli", "Roma", "Lazio", "Fiorentina"]
+        };
+
+        // --- SISTEMA DE NAVEGAÇÃO DE ECOSSISTEMAS SEGURO ---
+        function changeScreen(screenId) {
+            const screens = document.querySelectorAll('.screen-view');
+            screens.forEach(s => s.classList.add('hidden'));
+
+            const target = document.getElementById(screenId);
+            if (target) {
+                target.classList.remove('hidden');
+                if (screenId === 'screen-career-hub') {
+                    target.classList.add('flex');
+                }
+            }
+            playClickSound();
+        }
+
+        // --- SISTEMA DE ÁUDIO REGENERATIVO LO-FI ---
+        let audioCtx = null;
+        let isMusicPlaying = false;
+
+        function initAmbientAudio() {
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                playSolfeggioTone(220); 
+                setInterval(() => {
+                    if (isMusicPlaying) {
+                        const chord = [220, 261.63, 329.63, 392.00]; 
+                        const randomFreq = chord[Math.floor(Math.random() * chord.length)];
+                        playSolfeggioTone(randomFreq);
+                    }
+                }, 5000);
+            } catch (e) {}
+        }
+
+        function playSolfeggioTone(freq) {
+            if (!audioCtx || !isMusicPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.015, audioCtx.currentTime + 2.0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 4.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 5.0);
+        }
+
+        function toggleAmbientMusic() {
+            if (!audioCtx) initAmbientAudio();
+            const btn = document.getElementById('btn-ambient-music');
+            const status = document.getElementById('music-status');
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                status.innerText = "Som de Fundo: Ligado";
+                btn.classList.add('border-emerald-400');
+                showToast("Lofi atmosférico ligado!", "🎧");
+            } else {
+                isMusicPlaying = false;
+                status.innerText = "Som de Fundo: Desligado";
+                btn.classList.remove('border-emerald-400');
+                showToast("Música pausada.", "💤");
+            }
+        }
+
+        function playClickSound() {
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(280, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.12);
+            } catch (e) {}
+        }
+
+        // --- GERADOR DE PARTICULAS DE LUZ ---
+        const dustContainer = document.getElementById('particles-container');
+        let totalDustParticles = 22;
+
+        function generateDust() {
+            dustContainer.innerHTML = "";
+            for (let i = 0; i < totalDustParticles; i++) {
+                const p = document.createElement('div');
+                p.classList.add('light-particle');
+                p.style.left = `${Math.random() * 100}%`;
+                p.style.width = `${Math.random() * 5 + 3}px`;
+                p.style.height = p.style.width;
+                p.style.animationDelay = `${Math.random() * 10}s`;
+                p.style.animationDuration = `${Math.random() * 12 + 8}s`;
+                dustContainer.appendChild(p);
+            }
+        }
+
+        // --- SISTEMA DE ESTADO DA CARREIRA ---
+        let saveGame = null;
+        let pendingCreation = null;
+        let selectedAgeValue = 16;
+        let selectedFootValue = "Destro";
+
+        let activeNegotiation = {
+            club: "",
+            salary: 1200,
+            years: 3,
+            isTransfer: false
+        };
+
+        function updateClubsDropdown(leagueKey) {
+            const dropdown = document.getElementById('player-starting-club');
+            dropdown.innerHTML = "";
+            const clubs = CLUBS_DATABASE[leagueKey] || [];
+            clubs.forEach(club => {
+                const option = document.createElement('option');
+                option.value = club;
+                option.innerText = club;
+                dropdown.appendChild(option);
+            });
+        }
+        updateClubsDropdown("br1");
+
+        function selectAge(age) {
+            selectedAgeValue = age;
+            document.querySelectorAll('.age-btn').forEach(b => {
+                b.className = "age-btn py-2 bg-white/5 rounded-xl text-xs hover:bg-emerald-500/10 transition-all border border-white/5";
+            });
+            document.getElementById(`age-${age}`).className = "age-btn py-2 bg-emerald-500/20 text-emerald-300 font-bold rounded-xl text-xs transition-all border border-emerald-500/30";
+            playClickSound();
+        }
+
+        function selectFoot(foot) {
+            selectedFootValue = foot;
+            document.querySelectorAll('.foot-btn').forEach(b => {
+                b.className = "foot-btn py-2 bg-white/5 rounded-xl text-xs border border-white/5";
+            });
+            document.getElementById(`foot-${foot.toLowerCase()}`).className = "foot-btn py-2 bg-emerald-500/20 text-emerald-300 font-bold rounded-xl text-xs border border-emerald-500/30";
+            playClickSound();
+        }
+
+        function tryStartCareer() {
+            const nameInput = document.getElementById('player-name').value.trim();
+            if (!nameInput) {
+                showToast("Por favor, digite o nome do seu Atleta!", "⚠️");
+                return;
+            }
+
+            const focal = document.getElementById('player-focal-stat').value;
+            const boot = document.getElementById('player-boot').value;
+            const number = parseInt(document.getElementById('player-shirt-number').value) || 10;
+            const childhood = document.getElementById('player-childhood-club').value.trim() || "Nenhum";
+            const startingClub = document.getElementById('player-starting-club').value;
+            const position = document.getElementById('player-position').value;
+
+            pendingCreation = {
+                name: nameInput,
+                position: position,
+                age: selectedAgeValue,
+                foot: selectedFootValue,
+                nationality: document.getElementById('player-nationality').value,
+                startingLeague: document.getElementById('player-starting-league').value,
+                club: startingClub,
+                boot: boot,
+                shirtNumber: number,
+                childhoodClub: childhood,
+                ovr: 65,
+                focalStat: focal
+            };
+
+            activeNegotiation = {
+                club: startingClub,
+                salary: 1200,
+                years: 3,
+                isTransfer: false
+            };
+
+            updateNegotiationUI();
+            changeScreen('screen-negotiation');
+        }
+
+        function adjustSalary(val) {
+            activeNegotiation.salary = Math.max(500, Math.min(350000, activeNegotiation.salary + val));
+            updateNegotiationUI();
+            playClickSound();
+        }
+
+        function adjustYears(val) {
+            activeNegotiation.years = Math.max(1, Math.min(5, activeNegotiation.years + val));
+            updateNegotiationUI();
+            playClickSound();
+        }
+
+        function updateNegotiationUI() {
+            document.getElementById('neg-club-name').innerText = activeNegotiation.club;
+            document.getElementById('neg-salary-text').innerText = `R$ ${activeNegotiation.salary.toLocaleString()} / sem`;
+            document.getElementById('neg-years-text').innerText = `${activeNegotiation.years} ${activeNegotiation.years === 1 ? 'Ano' : 'Anos'}`;
+
+            let limitSalary = 2000;
+            if (saveGame) {
+                limitSalary = saveGame.ovr * 150; 
+            }
+
+            let ratio = activeNegotiation.salary / limitSalary;
+            let chance = 95 - Math.floor((ratio - 1) * 70);
+
+            if (activeNegotiation.years > 4) chance -= 15;
+            if (activeNegotiation.years < 2) chance -= 10;
+
+            chance = Math.max(10, Math.min(99, chance));
+
+            document.getElementById('neg-chance-text').innerText = `${chance}%`;
+            document.getElementById('neg-chance-bar').style.width = `${chance}%`;
+            activeNegotiation.successChance = chance;
+        }
+
+        function submitAgreement() {
+            let roll = Math.random() * 100;
+            if (roll > activeNegotiation.successChance) {
+                showToast("A diretoria recusou os termos. Tente um salário menor!", "❌");
+                return;
+            }
+
+            showToast("Contrato assinado com sucesso! ✔️", "✍️");
+
+            if (!activeNegotiation.isTransfer) {
+                const rawPotential = Math.floor(Math.random() * 11) + 88; // 88 a 98
+                saveGame = {
+                    ...pendingCreation,
+                    basePotential: rawPotential,
+                    currentPotential: rawPotential,
+                    salary: activeNegotiation.salary,
+                    contractYears: activeNegotiation.years,
+                    goals: 0,
+                    assists: 0,
+                    trophies: 0,
+                    trainingPoints: 3,
+                    energy: 100,
+                    history: [],
+                    currentSeason: {
+                        games: 0,
+                        goals: 0,
+                        assists: 0,
+                        rating: 0.0,
+                        rawPlacement: 8
+                    },
+                    transferRequested: false
+                };
+            } else {
+                saveGame.club = activeNegotiation.club;
+                saveGame.salary = activeNegotiation.salary;
+                saveGame.contractYears = activeNegotiation.years;
+                saveGame.transferRequested = false;
+            }
+
+            // SALVAR IMEDIATO E ABRIR O HUB CORRETAMENTE
+            saveGameToStorage();
+            transitionToHub();
+        }
+
+        function transitionToHub() {
+            if (!saveGame) return;
+
+            changeScreen('screen-career-hub');
+
+            // Header do Hub
+            document.getElementById('hub-player-name').innerText = saveGame.name;
+            document.getElementById('hub-player-shirt').innerText = saveGame.shirtNumber;
+            document.getElementById('hub-player-club').innerText = saveGame.club;
+            document.getElementById('hub-player-ovr').innerText = saveGame.ovr;
+
+            // Ficha Rápida
+            document.getElementById('stat-age').innerText = `${saveGame.age} Anos`;
+            document.getElementById('stat-foot').innerText = saveGame.foot;
+            document.getElementById('stat-boot').innerText = saveGame.boot;
+            document.getElementById('stat-childhood').innerText = saveGame.childhoodClub || "Nenhum";
+            document.getElementById('stat-position').innerText = saveGame.position;
+            document.getElementById('stat-nationality').innerText = saveGame.nationality;
+            document.getElementById('stat-focal').innerText = saveGame.focalStat || "Equilibrado";
+
+            // Energia
+            if (saveGame.energy === undefined) saveGame.energy = 100;
+            document.getElementById('stat-energy').innerText = `${saveGame.energy}%`;
+            document.getElementById('bar-energy').style.width = `${saveGame.energy}%`;
+
+            // Contrato
+            document.getElementById('hub-contract-salary').innerText = `R$ ${saveGame.salary.toLocaleString()} / sem`;
+            document.getElementById('hub-contract-years').innerText = `${saveGame.contractYears} Anos`;
+
+            // CORREÇÃO DEFINITIVA DOS NÚMEROS DE TEMPORADA NO ESCRITÓRIO
+            const currentGames = saveGame.currentSeason?.games !== undefined ? saveGame.currentSeason.games : 0;
+            const currentGoals = saveGame.currentSeason?.goals !== undefined ? saveGame.currentSeason.goals : 0;
+            const currentAssists = saveGame.currentSeason?.assists !== undefined ? saveGame.currentSeason.assists : 0;
+            const currentRating = saveGame.currentSeason?.rating !== undefined ? parseFloat(saveGame.currentSeason.rating).toFixed(2) : "0.00";
+
+            document.getElementById('season-games').innerText = currentGames;
+            document.getElementById('season-goals').innerText = currentGoals;
+            document.getElementById('season-assists').innerText = currentAssists;
+            document.getElementById('season-rating').innerText = currentRating;
+
+            // Estatísticas Históricas Totais
+            document.getElementById('career-total-goals').innerText = saveGame.goals;
+            document.getElementById('career-total-assists').innerText = saveGame.assists;
+            document.getElementById('career-total-trophies').innerText = saveGame.trophies;
+
+            document.getElementById('sim-season-years').innerText = `Ano ${saveGame.age - 14} (${saveGame.age} anos)`;
+            document.getElementById('training-points').innerText = saveGame.trainingPoints || 0;
+
+            updateHistoryUI();
+            updateStandingsUI();
+            updateSaveMenuUI();
+        }
+
+        function switchHubTab(tabName) {
+            const tabs = ['geral', 'sim', 'treino', 'hist'];
+            tabs.forEach(tab => {
+                document.getElementById(`tab-${tab}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${tab}`).classList.remove('border-emerald-500', 'text-emerald-400');
+                document.getElementById(`tab-btn-${tab}`).classList.add('border-transparent', 'text-slate-400');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabName}`).classList.add('border-emerald-500', 'text-emerald-400');
+            document.getElementById(`tab-btn-${tabName}`).classList.remove('border-transparent', 'text-slate-400');
+            playClickSound();
+        }
+
+        // --- SISTEMA DE TREINAMENTOS ---
+        function performTraining(type) {
+            if (saveGame.trainingPoints <= 0) {
+                showToast("Não possui Pontos de Treino disponíveis!", "⚠️");
+                return;
+            }
+
+            if (type !== 'fisioterapia' && saveGame.energy < 20) {
+                showToast("Atleta exausto! Faça Fisioterapia.", "⚠️");
+                return;
+            }
+
+            if (type === 'chute') {
+                saveGame.energy = Math.max(0, saveGame.energy - 15);
+                saveGame.ovr = Math.min(99, saveGame.ovr + 1);
+                saveGame.trainingPoints--;
+                showToast("Treino de Chute concluído! (+1 OVR)", "⚽");
+            } else if (type === 'passe') {
+                saveGame.energy = Math.max(0, saveGame.energy - 15);
+                saveGame.ovr = Math.min(99, saveGame.ovr + 1);
+                saveGame.trainingPoints--;
+                showToast("Técnica de passe afiada! (+1 OVR)", "🪄");
+            } else if (type === 'ritmo') {
+                saveGame.energy = Math.max(0, saveGame.energy - 20);
+                saveGame.ovr = Math.min(99, saveGame.ovr + 1);
+                saveGame.trainingPoints--;
+                showToast("Cardio de Velocidade treinado! (+1 OVR)", "🏃‍♂️");
+            } else if (type === 'fisioterapia') {
+                if (saveGame.energy >= 100) {
+                    showToast("Energia já está cheia!", "✨");
+                    return;
+                }
+                saveGame.energy = Math.min(100, saveGame.energy + 50);
+                saveGame.trainingPoints--;
+                showToast("Fisioterapia concluída! Condição recuperada.", "🏥");
+            } else if (type === 'video') {
+                saveGame.energy = Math.max(0, saveGame.energy - 10);
+                saveGame.trainingPoints--;
+                saveGame.currentPotential = Math.min(99, saveGame.currentPotential + 1);
+                showToast("Análise tática concluída! Limite expandido.", "🧘");
+            }
+
+            saveGameToStorage();
+            transitionToHub();
+        }
+
+        // --- SIMULADOR DE TEMPORADA ---
+        function runSeasonSimulation() {
+            if (saveGame.age >= 41) {
+                triggerRetirement();
+                return;
+            }
+
+            if (saveGame.energy < 30) {
+                showToast("Exausto! Faça Fisioterapia antes de jogar.", "⚠️");
+                return;
+            }
+
+            const btn = document.getElementById('btn-start-simulation');
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            const progressBox = document.getElementById('simulating-progress-box');
+            progressBox.classList.remove('hidden');
+
+            const logContainer = document.getElementById('sim-logs-container');
+            logContainer.innerHTML = "";
+
+            let progress = 0;
+            const bar = document.getElementById('sim-progress-bar');
+            const percentText = document.getElementById('sim-progress-percentage');
+
+            const interval = setInterval(() => {
+                progress += 10;
+                bar.style.width = `${progress}%`;
+                percentText.innerText = `${progress}%`;
+
+                if (progress === 20) addSimLog("🗓️ Sessões de pré-temporada física...");
+                if (progress === 40) addSimLog("⚽ Primeiro turno do Campeonato concluído.");
+                if (progress === 70) addSimLog("📢 Mercado de transferências ativo.");
+                if (progress === 90) addSimLog("🏆 Reta final de todas as Copas.");
+                if (progress === 100) {
+                    clearInterval(interval);
+                    progressBox.classList.add('hidden');
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-50');
+                    finishSeasonSimulation();
+                }
+            }, 200);
+        }
+
+        function addSimLog(text) {
+            const logContainer = document.getElementById('sim-logs-container');
+            const p = document.createElement('p');
+            p.className = "py-0.5 border-b border-white/[0.02]";
+            p.innerText = text;
+            logContainer.appendChild(p);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        function finishSeasonSimulation() {
+            let performance = (saveGame.ovr / 100) + (Math.random() * 0.35);
+            let games = 38 + Math.floor(Math.random() * 10);
+
+            let goalsThisYear = 0;
+            let assistsThisYear = 0;
+
+            if (saveGame.position.includes("Centroavante") || saveGame.position.includes("Ponta")) {
+                goalsThisYear = Math.floor(performance * 32);
+                assistsThisYear = Math.floor(performance * 12);
+            } else if (saveGame.position.includes("Meio-Campista")) {
+                goalsThisYear = Math.floor(performance * 10);
+                assistsThisYear = Math.floor(performance * 24);
+            } else if (saveGame.position.includes("Goleiro")) {
+                goalsThisYear = 0;
+                assistsThisYear = 0;
+            } else {
+                goalsThisYear = Math.floor(performance * 3);
+                assistsThisYear = Math.floor(performance * 7);
+            }
+
+            // Placement do Time na Tabela (1º a 20º)
+            let rawPlacement = Math.floor(22 - (performance * 18));
+            rawPlacement = Math.max(1, Math.min(20, rawPlacement));
+            let placementString = `${rawPlacement}º Lugar`;
+            if (rawPlacement === 1) placementString = "1º Campeão! 🏆";
+
+            let rating = (5.8 + (performance * 3.8)).toFixed(2);
+            if (rating > 10.0) rating = "9.90";
+
+            let trophiesWon = 0;
+            let trophiesNames = [];
+            if (rawPlacement === 1) {
+                trophiesWon++;
+                trophiesNames.push("Liga Oficial");
+            }
+
+            if (saveGame.ovr > 75 && Math.random() > 0.7) {
+                trophiesWon++;
+                trophiesNames.push("Copa Continental");
+            }
+
+            // Acumular Totais de Carreira
+            saveGame.goals += goalsThisYear;
+            saveGame.assists += assistsThisYear;
+            saveGame.trophies += trophiesWon;
+
+            // Registrar Histórico de Temporadas
+            saveGame.history.push({
+                age: saveGame.age,
+                club: saveGame.club,
+                placement: placementString,
+                goals: goalsThisYear,
+                assists: assistsThisYear,
+                rating: rating,
+                trophies: trophiesNames
+            });
+
+            // Atualizar Época Vigente de Forma Persistente
+            saveGame.currentSeason = {
+                games: games,
+                goals: goalsThisYear,
+                assists: assistsThisYear,
+                rating: rating,
+                placement: placementString,
+                rawPlacement: rawPlacement
+            };
+
+            // Avançar Idade e Deduzir Contrato
+            saveGame.age += 1;
+            saveGame.contractYears--;
+
+            // Ajustar OVR com idade
+            let ageFactor = saveGame.age < 23 ? 3 : (saveGame.age < 29 ? 1.5 : 0.5);
+            let ovrGain = Math.floor((Math.random() * 3 + 1) * ageFactor);
+            if (saveGame.age > 33) {
+                ovrGain = -Math.floor(Math.random() * 2 + 1);
+            }
+            saveGame.ovr = Math.max(45, Math.min(99, saveGame.ovr + ovrGain));
+
+            // Perda de energia do esforço do ano
+            saveGame.energy = Math.max(20, Math.floor(30 + Math.random() * 30)); 
+
+            // Resetar pontos de treino
+            saveGame.trainingPoints = 3;
+
+            // SALVAMENTO PROFUNDO IMEDIATO (Estatísticas asseguradas!)
+            saveGameToStorage();
+
+            addSimLog(`🎉 Temporada concluída aos ${saveGame.age - 1} anos!`);
+            addSimLog(`⚽ Gols no ano: ${goalsThisYear} | Assists: ${assistsThisYear}`);
+            addSimLog(`⭐ Nota Média: ${rating} | Classificação: ${placementString}`);
+
+            // Tratar Fim do Contrato ou Transferências
+            if (saveGame.contractYears <= 0 || saveGame.transferRequested) {
+                setTimeout(() => {
+                    generateTransferProposals();
+                }, 1000);
+            } else {
+                showToast(`Temporada terminada aos ${saveGame.age - 1} anos!`, "📅");
+                transitionToHub();
+            }
+        }
+
+        // --- SISTEMA DE TRANSFERÊNCIAS ---
+        function requestTransfer() {
+            if (!saveGame) return;
+            saveGame.transferRequested = true;
+            showToast("Você solicitou uma transferência ao seu agente!", "📣");
+            saveGameToStorage();
+        }
+
+        function generateTransferProposals() {
+            changeScreen('screen-proposals');
+
+            const list = document.getElementById('proposals-list');
+            list.innerHTML = "";
+
+            const leagues = Object.keys(CLUBS_DATABASE);
+            let generated = 0;
+
+            while (generated < 3) {
+                let rLeague = leagues[Math.floor(Math.random() * leagues.length)];
+                let rClub = CLUBS_DATABASE[rLeague][Math.floor(Math.random() * CLUBS_DATABASE[rLeague].length)];
+
+                if (rClub !== saveGame.club) {
+                    generated++;
+                    let proposedSalary = saveGame.ovr * 150 + Math.floor(Math.random() * 3000);
+                    let proposedYears = Math.floor(Math.random() * 3) + 2;
+
+                    const div = document.createElement('div');
+                    div.className = "p-3 bg-white/[0.02] border border-white/5 rounded-xl flex justify-between items-center";
+                    div.innerHTML = `
+                        <div>
+                            <span class="text-xs font-bold text-slate-100 block">${rClub}</span>
+                            <span class="text-[9px] text-emerald-400">Oferta: R$ ${proposedSalary.toLocaleString()} / sem • ${proposedYears} Anos</span>
+                        </div>
+                        <button onclick="negotiateTransfer('${rClub}', ${proposedSalary}, ${proposedYears})" class="px-3 py-1.5 bg-amber-500 text-black text-[10px] font-black rounded-lg">Negociar</button>
+                    `;
+                    list.appendChild(div);
+                }
+            }
+        }
+
+        function negotiateTransfer(club, salary, years) {
+            activeNegotiation = {
+                club: club,
+                salary: salary,
+                years: years,
+                isTransfer: true
+            };
+            updateNegotiationUI();
+            changeScreen('screen-negotiation');
+        }
+
+        function skipProposals() {
+            if (saveGame) {
+                saveGame.contractYears = 2;
+                saveGame.transferRequested = false;
+                saveGameToStorage();
+                showToast("Renovado por mais 2 anos com o clube atual!", "✍️");
+                transitionToHub();
+            }
+        }
+
+        // --- SALVAMENTO AUTOMÁTICO CHAVE V4 ---
+        function saveGameToStorage() {
+            if (saveGame) {
+                localStorage.setItem('jornada_craque_v4', JSON.stringify(saveGame));
+            }
+        }
+
+        function loadCareerGame() {
+            const raw = localStorage.getItem('jornada_craque_v4');
+            if (raw) {
+                saveGame = JSON.parse(raw);
+                showToast(`Carreira de ${saveGame.name} carregada!`, "💾");
+                transitionToHub();
+            } else {
+                showToast("Nenhum progresso de carreira encontrado.", "⚠️");
+            }
+        }
+
+        function saveAndQuit() {
+            saveGameToStorage();
+            showToast("Progresso de jogo gravado!", "💾");
+            changeScreen('screen-main-menu');
+            updateSaveMenuUI();
+        }
+
+        // --- ATUALIZAÇÕES VISUAIS ---
+        function updateHistoryUI() {
+            const container = document.getElementById('career-history-timeline');
+            container.innerHTML = "";
+
+            if (!saveGame.history || saveGame.history.length === 0) {
+                container.innerHTML = `<p class="text-slate-500 italic text-center py-4">Sua história será gravada aqui conforme você simular.</p>`;
+                return;
+            }
+
+            saveGame.history.forEach((h, idx) => {
+                const div = document.createElement('div');
+                div.className = "p-3 bg-white/[0.02] border border-white/5 rounded-xl space-y-1";
+                div.innerHTML = `
+                    <div class="flex justify-between font-bold text-xs">
+                        <span class="text-emerald-400 font-extrabold">Ano ${idx + 1} (${h.age} Anos)</span>
+                        <span class="text-slate-300 font-bold">${h.club}</span>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500">
+                        <span>Classificação: ${h.placement}</span>
+                        <span>⭐ Nota: ${h.rating}</span>
+                    </div>
+                    <div class="text-[10px] text-emerald-300">⚽ Gols: ${h.goals} | Assists: ${h.assists}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateStandingsUI() {
+            const container = document.getElementById('league-standings-table');
+            container.innerHTML = "";
+
+            const placement = saveGame.currentSeason?.rawPlacement || 8;
+            const myClub = saveGame.club || "Flamengo";
+
+            const listTeams = [
+                { name: "Real Madrid", points: 88, wins: 27, draws: 7, losses: 4 },
+                { name: "Manchester City", points: 84, wins: 25, draws: 9, losses: 4 },
+                { name: "Barcelona", points: 80, wins: 24, draws: 8, losses: 6 },
+                { name: "Bayern de Munique", points: 75, wins: 22, draws: 9, losses: 7 },
+                { name: "PSG", points: 70, wins: 20, draws: 10, losses: 8 },
+                { name: "Inter de Milão", points: 65, wins: 18, draws: 11, losses: 9 },
+                { name: "Benfica", points: 60, wins: 17, draws: 9, losses: 12 },
+                { name: "Flamengo", points: 55, wins: 15, draws: 10, losses: 13 }
+            ];
+
+            let myPoints = 90 - (placement * 3);
+            let myWins = Math.floor(myPoints / 3) + 1;
+            let myDraws = Math.max(0, 38 - myWins - Math.floor(placement / 2));
+            let myLosses = 38 - myWins - myDraws;
+
+            // Insere seu time na classificação
+            listTeams.push({
+                name: `${myClub} (Você)`,
+                points: Math.max(10, myPoints),
+                wins: myWins,
+                draws: myDraws,
+                losses: myLosses,
+                isPlayer: true
+            });
+
+            listTeams.sort((a, b) => b.points - a.points);
+
+            listTeams.forEach((t, i) => {
+                const isPl = t.isPlayer ? "text-emerald-400 font-extrabold bg-emerald-500/10 p-1.5 rounded border border-emerald-500/25" : "text-slate-300";
+                const row = document.createElement('div');
+                row.className = `flex justify-between items-center py-1 border-b border-white/[0.02] ${isPl}`;
+                row.innerHTML = `
+                    <div class="flex gap-2">
+                        <span class="text-slate-500 font-bold">${i + 1}</span>
+                        <span>${t.name}</span>
+                    </div>
+                    <div class="flex gap-4 font-bold">
+                        <span>${t.points} PTS</span>
+                        <span class="text-slate-500 text-[9px]">${t.wins}V - ${t.draws}E - ${t.losses}D</span>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function updateSaveMenuUI() {
+            const raw = localStorage.getItem('jornada_craque_v4');
+            const btn = document.getElementById('btn-menu-continue');
+            const status = document.getElementById('txt-menu-continue-status');
+
+            if (raw) {
+                const s = JSON.parse(raw);
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+                status.innerText = `${s.name} • OVR ${s.ovr} • ${s.age} Anos no ${s.club}`;
+            } else {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+                status.innerText = "Nenhuma história ativa";
+            }
+        }
+
+        // --- HALL DA FAMA (GALERIA DE LENDAS) ---
+        function openHallOfFame() {
+            changeScreen('screen-hall-of-fame');
+            const list = document.getElementById('hall-of-fame-list');
+            list.innerHTML = "";
+
+            const rawLegacy = localStorage.getItem('jornada_craque_legacy_v3');
+            const legacyData = rawLegacy ? JSON.parse(rawLegacy) : [];
+
+            if (legacyData.length === 0) {
+                list.innerHTML = `<p class="text-slate-500 italic text-center py-8">Nenhuma lenda aposentada por enquanto. Conclua uma carreira aos 41 anos para eternizar!</p>`;
+                return;
+            }
+
+            legacyData.forEach((l) => {
+                const div = document.createElement('div');
+                div.className = "p-3 bg-white/[0.02] border border-white/5 rounded-xl space-y-1 relative overflow-hidden";
+                div.innerHTML = `
+                    <div class="absolute right-0 top-0 h-full w-1.5 bg-amber-500"></div>
+                    <h3 class="font-bold text-slate-100 text-sm">🏆 ${l.name}</h3>
+                    <p class="text-[10px] text-slate-400">Gols: ${l.goals} | Assists: ${l.assists} | Títulos: ${l.trophies}</p>
+                    <p class="text-[10px] text-amber-400 font-bold">Geral Final: OVR ${l.ovr}</p>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // --- APOSENTADORIA AOS 41 ---
+        function triggerRetirement() {
+            document.getElementById('modal-aposentadoria').classList.remove('hidden');
+            document.getElementById('ap-player-name').innerText = saveGame.name;
+            document.getElementById('ap-total-goals').innerText = saveGame.goals;
+            document.getElementById('ap-total-assists').innerText = saveGame.assists;
+            document.getElementById('ap-total-trophies').innerText = saveGame.trophies;
+            document.getElementById('ap-final-ovr').innerText = saveGame.ovr;
+
+            let story = `O lendário ${saveGame.name} oficializou hoje a sua despedida aos 41 anos de idade. `;
+            if (saveGame.trophies > 3) {
+                story += `Retira-se como um dos maiores vencedores da história do futebol, deixando um rastro de glórias de classe mundial.`;
+            } else {
+                story += `Um profissional exemplar caracterizado pela dedicação constante e amor genuíno à camisa de futebol de base.`;
+            }
+            document.getElementById('ap-legacy-story').innerText = story;
+        }
+
+        function finishCareerLegacy() {
+            document.getElementById('modal-aposentadoria').classList.add('hidden');
+
+            let legacyData = JSON.parse(localStorage.getItem('jornada_craque_legacy_v3')) || [];
+            legacyData.push({
+                name: saveGame.name,
+                goals: saveGame.goals,
+                assists: saveGame.assists,
+                trophies: saveGame.trophies,
+                ovr: saveGame.ovr
+            });
+            localStorage.setItem('jornada_craque_legacy_v3', JSON.stringify(legacyData));
+
+            localStorage.removeItem('jornada_craque_v4');
+            saveGame = null;
+
+            changeScreen('screen-main-menu');
+            updateSaveMenuUI();
+            showToast("Seu craque foi imortalizado na Galeria de Lendas!", "🏛️");
+        }
+
+        // --- SISTEMAS DE CONTROLE ---
+        function setFPS(fps) {
+            document.querySelectorAll('[id^="btn-fps-"]').forEach(b => {
+                b.className = "py-2 rounded-lg bg-white/5 text-xs";
+            });
+            const curId = fps === 120 ? 'max' : fps;
+            document.getElementById(`btn-fps-${curId}`).className = "py-2 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30";
+            showToast(`FPS reconfigurado: ${fps === 120 ? 'Ilimitado' : fps + ' FPS'}`, "⚙️");
+        }
+
+        function setGraphics(preset) {
+            document.querySelectorAll('[id^="btn-g-"]').forEach(b => {
+                b.className = "py-2 rounded-lg bg-white/5 text-[10px]";
+            });
+            document.getElementById(`btn-g-${preset}`).className = "py-2 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30";
+            showToast(`Qualidade gráfica alterada!`, "📺");
+        }
+
+        let supportHearts = 78;
+        function sendHeart() {
+            supportHearts++;
+            document.getElementById('heart-counter').innerText = `${supportHearts} Corações Enviados`;
+            showToast("Agradecemos muito pelo suporte! ❤️", "🥰");
+        }
+
+        function showToast(text, icon = "✨") {
+            const toast = document.getElementById('toast-message');
+            document.getElementById('toast-text').innerText = text;
+            document.getElementById('toast-icon').innerText = icon;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        // Inicializador automático do navegador
+        window.onload = function() {
+            updateSaveMenuUI();
+            generateDust();
+            
+            // Auto-load de segurança se o jogador apenas recarregar
+            const raw = localStorage.getItem('jornada_craque_v4');
+            if (raw) {
+                saveGame = JSON.parse(raw);
+                updateSaveMenuUI();
+            }
+        };
+    </script>
+</body>
+</html>
+
+```
